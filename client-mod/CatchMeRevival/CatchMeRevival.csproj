@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Runs inside the game (Unity 5.5 Mono, .NET 3.5 profile). -->
+  <PropertyGroup>
+    <TargetFramework>net35</TargetFramework>
+    <!-- No pdb: it would put the build machine's folder names in the binary. -->
+    <DebugType>none</DebugType>
+    <LangVersion>7.3</LangVersion>
+    <AssemblyName>CatchMeRevival</AssemblyName>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <GameManaged Condition="'$(GameManaged)' == ''">F:\SteamLibrary\steamapps\common\Catch Me\CatchMe_Data\Managed</GameManaged>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Compile against the untouched game assembly; the patched one references us back. -->
+    <Reference Include="Assembly-CSharp"><HintPath>$(GameManaged)\Assembly-CSharp.dll.orig</HintPath><Private>false</Private></Reference>
+    <Reference Include="Assembly-CSharp-firstpass"><HintPath>$(GameManaged)\Assembly-CSharp-firstpass.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameManaged)\UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.UI"><HintPath>$(GameManaged)\UnityEngine.UI.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>
